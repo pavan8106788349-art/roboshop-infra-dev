@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 bastion:
 - name: bastion_internet 
   port: 22
@@ -16,3 +17,6 @@ mongodb:
   port: 27017
   src: user
   dst: mongodb
+=======
+
+>>>>>>> 5f062a326f7bbe5ff81bee8fbefa989d5989b2a6

@@ -1,7 +1,5 @@
-data "http" "my_public_ip_v4" {
-  url = "https://ipv4.icanhazip.com"
-}
 
+<<<<<<< HEAD
 output "my_ipv4_address" {
   value = chomp(data.http.my_public_ip_v4.response_body)
 }
@@ -21,3 +19,5 @@ data "aws_ssm_parameter" "catalogue_sg_id" {
 data "aws_ssm_parameter" "user_sg_id" {
     name = "/${var.project}/${var.environment}/user_sg_id"
 }
+=======
+>>>>>>> 5f062a326f7bbe5ff81bee8fbefa989d5989b2a6
