@@ -1,18 +1,18 @@
 bastion:
-- name: bastion_internet
+- name: bastion_internet 
   port: 22
   src: internet
-  dest: bastion
+  dst: bastion
 mongodb:
-- name: mongodb_bastion
-  port: 22
-  src: bastion
-  dest: mongodb
-- name: mongodb_catalogue # MongoDB accepting connections from Catalogue
+- mongodb_bastion
+  port:22
+  src:bastion
+  dst:mongodb
+- name: mongodb_catalogue # MongoDb accepting connections from catalogue
   port: 27017
-  src: Catalogue
-  dest: mongodb
+  src: catalogue
+  dst: mongodb
 - name: mongodb_user 
   port: 27017
   src: user
-  dest: mongodb
+  dst: mongodb
