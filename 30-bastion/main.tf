@@ -1,3 +1,4 @@
+
 resource "aws_instance" "bastion" {
   ami           = local.ami_id
   instance_type = "t3.micro"
@@ -50,3 +51,4 @@ resource "aws_iam_instance_profile" "bastion" {
   name = "${var.project}-${var.environment}-bastion"
   role = aws_iam_role.bastion.name
 }
+
