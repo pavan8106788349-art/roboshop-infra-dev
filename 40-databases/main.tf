@@ -16,7 +16,7 @@ resource "aws_instance" "mongodb" {
   )
 }
 
-resource "terraform_data" "bootstrap" {
+resource "terraform_data" "mongodb" {
   triggers_replace = [
     aws_instance.mongodb.id
   ]
@@ -24,21 +24,46 @@ resource "terraform_data" "bootstrap" {
   connection {
     type     = "ssh"
     user     = "ec2-user"
+    password = "DevOps321"
     host     = aws_instance.mongodb.private_ip
-
-    # Configure SSH key authentication here.
-    # Do not hardcode an SSH password in Terraform.
   }
 
   provisioner "file" {
-    source      = "bootstrap.sh"
-    destination = "/tmp/bootstrap.sh"
+    source      = "bootstrap.sh" # Local file path
+    destination = "/tmp/bootstrap.sh"    # Destination path on the remote machine
   }
 
   provisioner "remote-exec" {
     inline = [
-      "chmod +x /tmp/bootstrap.sh",
-      "sudo sh /tmp/bootstrap.sh"
+        "chmod +x /tmp/bootstrap.sh",
+        "sudo sh /tmp/bootstrap.sh"
     ]
   }
 }
+
+# resource "terraform_data" "bootstrap" {
+#   triggers_replace = [
+#     aws_instance.mongodb.id
+#   ]
+
+#   connection {
+#     type = "ssh"
+#     user = "ec2-user"
+#     host = aws_instance.mongodb.private_ip
+
+#     # Configure SSH key authentication here.
+#     # Do not hardcode an SSH password in Terraform.
+#   }
+
+#   provisioner "file" {
+#     source      = "bootstrap.sh"
+#     destination = "/tmp/bootstrap.sh"
+#   }
+
+#   provisioner "remote-exec" {
+#     inline = [
+#       "chmod +x /tmp/bootstrap.sh",
+#       "sudo sh /tmp/bootstrap.sh"
+#     ]
+#   }
+# }
