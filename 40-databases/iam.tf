@@ -28,7 +28,9 @@ resource "aws_iam_role" "mysql" {
 resource "aws_iam_policy" "mysql" {
   name   = "S3ReadonlyAccessPolicy"
   description = "A policy for MySQL EC2 instance"
-  policy = file("mysql-iam-policy.json")
+  policy = templatefile("mysql-iam-policy.json",{
+           environment = var.environment
+  })
 }
 
 resource "aws_iam_role_policy_attachment" "mysql" {
