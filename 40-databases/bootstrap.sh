@@ -9,7 +9,4 @@ rm -rf ansible-roboshop-roles-tf
 git clone https://github.com/pavan8106788349-art/ansible-roboshop-roles-tf.git
 
 cd ansible-roboshop-roles-tf
-ansible-playbook -i localhost, -c local \
-  -e component=$component \
-  -e env=dev \
-  roboshop.yaml
+ansible-playbook -e component=$component roboshop.yaml
