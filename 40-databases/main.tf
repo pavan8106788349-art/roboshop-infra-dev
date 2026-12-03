@@ -126,18 +126,18 @@ resource "terraform_data" "mysql" {
   }
 }
 
-resource "aws_instance" "mysql" {
+resource "aws_instance" "rabbitmq" {
   ami                    = local.ami_id
   instance_type          = "t3.micro"
   subnet_id              = local.database_subnet_id
-  vpc_security_group_ids = [local.mysql_sg_id]
-  iam_instance_profile = aws_iam_instance_profile.mysql.name
+  vpc_security_group_ids = [local.rabbitmq_sg_id]
+  iam_instance_profile = aws_iam_instance_profile.rabbitmq.name
 
   # iam_instance_profile = aws_iam_instance_profile.mongodb.name
 
   tags = merge(
     {
-      Name = "${var.project}-${var.environment}-mysql"
+      Name = "${var.project}-${var.environment}-rabbitmq"
     },
     local.common_tags
   )
