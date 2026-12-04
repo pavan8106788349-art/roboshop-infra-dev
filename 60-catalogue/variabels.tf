@@ -1,5 +1,5 @@
 variable "project" {
-   default = "roboshop"
+  default = "roboshop"
 }
 
 variable "environment" {
@@ -11,9 +11,5 @@ variable "zone_id" {
 }
 
 variable "domain_name" {
-    default = "daws88s.quest"
-}
-
-variable "app_version" {
-    default = "v3"
+  default = "daws88s.quest"
 }
