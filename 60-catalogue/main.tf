@@ -1,12 +1,13 @@
 resource "aws_instance" "catalogue" {
   ami           = local.ami_id
   instance_type = "t3.micro"
-  subnet_id = local.private_subnet_id
+
+  subnet_id              = local.private_subnet_id[0]
   vpc_security_group_ids = [local.catalogue_sg_id]
 
   tags = merge(
     {
-        Name = "${var.project}-${var.environment}-catalogue"
+      Name = "${var.project}-${var.environment}-catalogue"
     },
     local.common_tags
   )
@@ -25,14 +26,14 @@ resource "terraform_data" "catalogue" {
   }
 
   provisioner "file" {
-    source      = "bootstrap.sh" # Local file path
-    destination = "/tmp/bootstrap.sh"    # Destination path on the remote machine
+    source      = "bootstrap.sh"
+    destination = "/tmp/bootstrap.sh"
   }
 
   provisioner "remote-exec" {
     inline = [
-        "chmod +x /tmp/bootstrap.sh",
-        "sudo sh /tmp/bootstrap.sh catalogue ${var.environment}"
+      "chmod +x /tmp/bootstrap.sh",
+      "sudo sh /tmp/bootstrap.sh catalogue ${var.environment}"
     ]
   }
 }
