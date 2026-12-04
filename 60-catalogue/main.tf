@@ -32,7 +32,7 @@ resource "terraform_data" "catalogue" {
   provisioner "remote-exec" {
     inline = [
         "chmod +x /tmp/bootstrap.sh",
-        "sudo sh /tmp/bootstrap.sh catalogue ${var.environment}"
+        "sudo sh /tmp/bootstrap.sh catalogue ${var.environment}.${var.app_version}"
     ]
   }
 }
@@ -189,7 +189,7 @@ resource "aws_lb_listener_rule" "catalogue" {
 
   condition {
     host_header {
-      values = ["catalogue.backend-alb-${var.environment}.${var.domain_name}"]
+      values = ["catalogue.backend-alb-${var.environment}.${var.domain_name}.${var.app_version}"]
     }
   }
 }
