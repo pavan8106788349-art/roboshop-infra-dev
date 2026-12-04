@@ -1,13 +1,12 @@
 resource "aws_instance" "catalogue" {
   ami           = local.ami_id
   instance_type = "t3.micro"
-
-  subnet_id              = local.private_subnet_id[0]
+  subnet_id = local.private_subnet_id
   vpc_security_group_ids = [local.catalogue_sg_id]
 
   tags = merge(
     {
-      Name = "${var.project}-${var.environment}-catalogue"
+        Name = "${var.project}-${var.environment}-catalogue"
     },
     local.common_tags
   )
@@ -26,31 +25,32 @@ resource "terraform_data" "catalogue" {
   }
 
   provisioner "file" {
-    source      = "bootstrap.sh"
-    destination = "/tmp/bootstrap.sh"
+    source      = "bootstrap.sh" # Local file path
+    destination = "/tmp/bootstrap.sh"    # Destination path on the remote machine
   }
 
   provisioner "remote-exec" {
     inline = [
-      "chmod +x /tmp/bootstrap.sh",
-      "sudo sh /tmp/bootstrap.sh catalogue ${var.environment}"
+        "chmod +x /tmp/bootstrap.sh",
+        "sudo sh /tmp/bootstrap.sh catalogue ${var.environment}"
     ]
   }
 }
 
-action "aws_ec2_instance_state" "catalogue" {
+resource "aws_ec2_instance_state" "catalogue" {
   instance_id = aws_instance.catalogue.id
-  state = stopped
-  depends_on = [terraform.data.catlogue]
+  state       = "stopped"
+  depends_on = [terraform_data.catalogue]
 }
 
 resource "aws_ami_from_instance" "catalogue" {
+  # roboshop-dev-catalogue-v3-i-h468sghy
   name               = "${var.project}-${var.environment}-catalogue"
   source_instance_id = aws_instance.catalogue.id
-  depends_on = [aws_ec2.instance_state.catalogue]
-   tags = merge(
+  depends_on = [aws_ec2_instance_state.catalogue]
+  tags = merge(
     {
-      Name = "${var.project}-${var.environment}-catalogue"
+        Name = "${var.project}-${var.environment}-catalogue"
     },
     local.common_tags
   )
