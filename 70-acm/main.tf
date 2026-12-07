@@ -1,3 +1,8 @@
+data "aws_route53_zone" "main" {
+  name         = var.domain_name
+  private_zone = false
+}
+
 resource "aws_acm_certificate" "roboshop" {
   domain_name       = "*.${var.domain_name}"
   validation_method = "DNS"
@@ -28,7 +33,7 @@ resource "aws_route53_record" "roboshop" {
   name            = each.value.name
   type            = each.value.type
   records         = [each.value.record]
-  ttl             = 1
+  ttl             = 60
 }
 
 resource "aws_acm_certificate_validation" "roboshop" {
