@@ -1,8 +1,3 @@
-data "aws_route53_zone" "main" {
-  name         = var.domain_name
-  private_zone = false
-}
-
 resource "aws_acm_certificate" "roboshop" {
   domain_name       = "*.${var.domain_name}"
   validation_method = "DNS"
@@ -29,7 +24,7 @@ resource "aws_route53_record" "roboshop" {
   }
 
   allow_overwrite = true
-  zone_id         = data.aws_route53_zone.main.zone_id
+  zone_id         = "Z02847951R6DDEZ150FJO"
   name            = each.value.name
   type            = each.value.type
   records         = [each.value.record]
