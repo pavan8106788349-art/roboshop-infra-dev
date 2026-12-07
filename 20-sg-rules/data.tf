@@ -34,6 +34,10 @@ data "aws_ssm_parameter" "backend_alb_sg_id" {
   name = "/${var.project}/${var.environment}/backend_alb_sg_id"
 }
 
+data "aws_ssm_parameter" "frontend_alb_sg_id" {
+  name = "/${var.project}/${var.environment}/frontend_alb_sg_id"
+}
+
 output "my_ipv4_address" {
   value = chomp(data.http.my_public_ip_v4.response_body)
 }
