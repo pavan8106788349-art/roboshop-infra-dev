@@ -4,7 +4,7 @@ resource "aws_acm_certificate" "roboshop" {
 
   tags = merge(
     {
-        Name = "${var.project}-${var.environment}-${var.domain_name}"
+      Name = "${var.project}-${var.environment}-${var.domain_name}"
     },
     local.common_tags
   )
@@ -22,7 +22,14 @@ resource "aws_route53_record" "roboshop" {
       type   = dvo.resource_record_type
     }
   }
-}  
+
+  allow_overwrite = true
+  zone_id         = data.aws_route53_zone.main.zone_id
+  name            = each.value.name
+  type            = each.value.type
+  records         = [each.value.record]
+  ttl             = 1
+}
 
 resource "aws_acm_certificate_validation" "roboshop" {
   certificate_arn         = aws_acm_certificate.roboshop.arn
