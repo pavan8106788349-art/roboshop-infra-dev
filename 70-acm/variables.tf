@@ -11,5 +11,5 @@ variable "zone_id" {
 }
 
 variable "domain_name" {
-    default = "daws88s.online"
+    default = "daws88s.quest"
 }
