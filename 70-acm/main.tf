@@ -22,17 +22,9 @@ resource "aws_route53_record" "roboshop" {
       type   = dvo.resource_record_type
     }
   }
-
-  allow_overwrite = true
-  name            = each.value.name
-  records         = [each.value.record]
-  ttl             = 60
-  type            = each.value.type
-  zone_id         = var.zone_id
-}
+}  
 
 resource "aws_acm_certificate_validation" "roboshop" {
   certificate_arn         = aws_acm_certificate.roboshop.arn
   validation_record_fqdns = [for record in aws_route53_record.roboshop : record.fqdn]
 }
-
