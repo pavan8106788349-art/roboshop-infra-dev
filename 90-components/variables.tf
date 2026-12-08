@@ -1,22 +1,18 @@
 variable "components" {
-       default = {
-        catalogue = {
-          rule_priority = 10
-        }
-        user = {
-          rule_priority = 20
-        }
-        cart = {
-          rule_priority = 30
-        }
-        shipping = {
-          rule_priority = 40
-        }
-        payment = {
-          rule_priority = 50
-        }
-        frontend = {
-          rule_priority = 10
-        }
-       }
+  default = {
+    catalogue = {
+      app_version  = "v3"
+      rule_priority = 100
+    }
+
+    user = {
+      app_version  = "v3"
+      rule_priority = 110
+    }
+
+    cart = {
+      app_version  = "v3"
+      rule_priority = 120
+    }
+  }
 }
