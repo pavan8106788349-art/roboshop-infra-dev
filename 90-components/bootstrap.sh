@@ -1,4 +1,3 @@
-cat > bootstrap.sh <<'EOF'
 #!/bin/bash
 set -e
 
@@ -23,4 +22,3 @@ ansible-playbook \
     -e env="$environment" \
     -e app_version="$app_version" \
     roboshop.yaml
-EOF
